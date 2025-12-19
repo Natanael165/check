@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Checklist DP – Progresso Retenções</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            padding: 20px;
+        }
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        li {
+            margin: 10px 0;
+        }
+        input[type="checkbox"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+        .progress-bar {
+            width: 100%;
+            background-color: #ddd;
+            border-radius: 5px;
+            margin-top: 15px;
+            height: 20px;
+        }
+        .progress {
+            height: 100%;
+            width: 0%;
+            background-color: #27ae60;
+            text-align: center;
+            color: #fff;
+            border-radius: 5px;
+            line-height: 20px;
+            font-weight: bold;
+        }
+        .btn {
+            margin-top: 20px;
+            padding: 10px 15px;
+            background-color: #2980b9;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #1f6391;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Checklist DP – Retenções (Progresso)</h1>
+    <ul id="checklist">
+        <li><input type="checkbox"> Conferir dados da nota (número, data, prestador, tomador)</li>
+        <li><input type="checkbox"> Conferir valor bruto e líquido do serviço</li>
+        <li><input type="checkbox"> Conferir retenções federais (INSS, IRRF, PIS/COFINS/CSLL)</li>
+        <li><input type="checkbox"> Conferir retenções municipais/ISS, se houver</li>
+        <li><input type="checkbox"> Conferir documentos (nota, contrato, comprovantes)</li>
+        <li><input type="checkbox"> Informar valores e dados ao fiscal para REINF (R-2010)</li>
+        <li><input type="checkbox"> Conferência final e validação DP + Fiscal</li>
+    </ul>
+
+    <div class="progress-bar">
+        <div class="progress" id="progress">0%</div>
+    </div>
+
+    <button class="btn" onclick="alert('Checklist concluído e pronto para enviar ao fiscal!')">Marcar como Concluído</button>
+</div>
+
+<script>
+    const checkboxes = document.querySelectorAll('#checklist input[type="checkbox"]');
+    const progress = document.getElementById('progress');
+
+    checkboxes.forEach(cb => {
+        cb.addEventListener('change', updateProgress);
+    });
+
+    function updateProgress() {
+        const total = checkboxes.length;
+        const checked = document.querySelectorAll('#checklist input[type="checkbox"]:checked').length;
+        const percent = Math.round((checked / total) * 100);
+        progress.style.width = percent + '%';
+        progress.textContent = percent + '%';
+        if(percent === 100) {
+            progress.style.backgroundColor = '#2ecc71'; // verde forte quando completo
+        } else {
+            progress.style.backgroundColor = '#27ae60'; // verde normal
+        }
+    }
+</script>
+
+</body>
+</html>
